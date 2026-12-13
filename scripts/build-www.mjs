@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const out = path.join(root, 'www');
-const ENTRIES = ['index.html', 'pitch.html', 'manifest.json', 'sw.js', 'css', 'js', 'assets'];
+const ENTRIES = ['index.html', 'pitch.html', 'apresentacao.html', 'manifest.json', 'sw.js', 'css', 'js', 'assets'];
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });

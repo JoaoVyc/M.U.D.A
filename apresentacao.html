@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MUDA Hub · Toda pessoa merece ser ouvida</title>
+  <meta name="description" content="MUDA Hub: tecnologia assistiva gratuita e de código aberto que dá voz a quem não fala e ouvidos a quem não ouve. Funciona no celular, sem internet.">
+  <meta name="theme-color" content="#0D1B3D">
+  <meta property="og:title" content="MUDA Hub · Toda pessoa merece ser ouvida">
+  <meta property="og:description" content="Fala por figuras, legenda ao vivo, radar de sons e SOS num só app gratuito. Funciona sem internet.">
+  <meta property="og:image" content="assets/site/tela-figuras.webp">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD400"/><circle cx="21" cy="32" r="6.5" fill="#0D1B3D"/><path d="M32 20a16 16 0 0 1 0 24M41 13a26 26 0 0 1 0 38" fill="none" stroke="#0D1B3D" stroke-width="6" stroke-linecap="round"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-nav" id="topo">
+    <a class="brand" href="#conteudo"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>MUDA <small>Hub</small></span></a>
+    <nav aria-label="Seções">
+      <a href="#problema">O problema</a>
+      <a href="#como">Como funciona</a>
+      <a href="#pessoas">Para quem</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#baixar">Baixar</a>
+    </nav>
+    <a class="key key--signal nav-cta" href="index.html">Abrir o app</a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 1. Abertura: as figuras se afastam do celular conforme a página desce -->
+    <section class="hero" data-scene="hero" aria-labelledby="hero-titulo">
+      <div class="hero-sticky">
+        <div class="hero-copy">
+          <p class="hero-kicker">Tecnologia assistiva gratuita</p>
+          <h1 id="hero-titulo">Toda pessoa merece ser ouvida.</h1>
+          <p class="hero-lead">O MUDA Hub dá voz a quem não fala e ouvidos a quem não ouve. Um app só, no celular que a pessoa já tem, funcionando sem internet.</p>
+          <div class="hero-actions">
+            <a class="key key--signal" href="#baixar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar para Android</a>
+            <a class="key key--onDark" href="index.html">Usar no navegador</a>
+          </div>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="float-pic c-urgente" style="--x:-1.15; --y:-0.55; --r:-10deg"><img src="assets/pics/1F915.svg" alt=""><span>Dor</span></div>
+          <div class="float-pic c-coisa" style="--x:1.1; --y:-0.7; --r:8deg"><img src="assets/pics/1F4A7.svg" alt=""><span>Água</span></div>
+          <div class="float-pic c-social" style="--x:-1.25; --y:0.45; --r:6deg"><img src="assets/pics/1F44D.svg" alt=""><span>Sim</span></div>
+          <div class="float-pic c-acao" style="--x:1.2; --y:0.3; --r:-7deg"><img src="assets/pics/270B.svg" alt=""><span>Esperar</span></div>
+          <div class="float-pic c-lugar" style="--x:-0.75; --y:1.05; --r:-4deg"><img src="assets/pics/1F3E5.svg" alt=""><span>Hospital</span></div>
+          <div class="float-pic c-desc" style="--x:0.8; --y:1.1; --r:5deg"><img src="assets/pics/1F4A5.svg" alt=""><span>Forte</span></div>
+          <div class="device"><img src="assets/site/tela-inicio.webp" alt="" width="360" height="779"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O problema: números que contam ao aparecer -->
+    <section id="problema" class="band band--paper" aria-labelledby="t-problema">
+      <div class="wrap">
+        <h2 id="t-problema" class="reveal">Conversar ainda é uma barreira para milhões de pessoas.</h2>
+        <div class="stats">
+          <div class="stat reveal">
+            <strong data-count="1.5" data-decimals="1" data-suffix=" bilhão">0</strong>
+            <p>de pessoas no mundo têm algum grau de perda auditiva.</p>
+            <cite>Organização Mundial da Saúde, 2021</cite>
+          </div>
+          <div class="stat reveal">
+            <strong data-count="14.4" data-decimals="1" data-suffix=" milhões">0</strong>
+            <p>de brasileiros com 2 anos ou mais têm alguma deficiência.</p>
+            <cite>IBGE, Censo 2022</cite>
+          </div>
+          <div class="stat reveal">
+            <strong data-count="21.3" data-decimals="1" data-suffix="%">0</strong>
+            <p>é a taxa de analfabetismo entre pessoas com deficiência. Entre as demais, 5,2%.</p>
+            <cite>IBGE, Censo 2022</cite>
+          </div>
+        </div>
+        <p class="band-lead reveal">E ninguém precisa de só uma ferramenta. Quem tem afasia depois de um AVC precisa falar e entender. Quem é surdo precisa da legenda e do aviso da campainha. Hoje isso fica espalhado em apps caros, separados ou só em inglês.</p>
+      </div>
+    </section>
+
+    <!-- 3. As peças se juntam: apps separados viram um hub -->
+    <section class="converge" data-scene="converge" aria-labelledby="t-converge">
+      <div class="converge-sticky">
+        <h2 id="t-converge" class="converge-title">Cinco apps diferentes.<br><span>Um lugar só.</span></h2>
+        <div class="converge-field" aria-hidden="true">
+          <span class="piece" style="--x:-1; --y:-0.9; --c:var(--talk)">Voz</span>
+          <span class="piece" style="--x:1; --y:-0.8; --c:var(--board)">Figuras</span>
+          <span class="piece" style="--x:-1.1; --y:0.6; --c:#7A1FA2">Legenda</span>
+          <span class="piece" style="--x:1.05; --y:0.75; --c:var(--radar)">Radar de sons</span>
+          <span class="piece" style="--x:0; --y:1.2; --c:var(--sos)">SOS</span>
+          <span class="hub"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Como funciona: carrossel que anda com a rolagem -->
+    <section id="como" class="tour" data-scene="tour" aria-labelledby="t-como">
+      <div class="tour-sticky">
+        <div class="tour-head">
+          <h2 id="t-como">Como funciona</h2>
+          <div class="tour-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="tour-track">
+          <article class="tour-card" style="--accent:#B0185A">
+            <img src="assets/site/tela-inicio.webp" alt="Tela inicial do MUDA Hub com oito figuras de fala rápida" loading="lazy">
+            <div><h3>Fala rápida</h3><p>Oito figuras que resolvem o dia a dia: sim, não, obrigado, ajuda, água. Um toque e o celular fala, e a frase aparece em letras grandes.</p></div>
+          </article>
+          <article class="tour-card" style="--accent:var(--board)">
+            <img src="assets/site/tela-figuras.webp" alt="Quadro de figuras montando a frase Estou sentindo uma dor forte na cabeça" loading="lazy">
+            <div><h3>Quadro de figuras</h3><p>Dor + cabeça + forte vira “Estou sentindo uma dor forte na cabeça”. As cores seguem a Chave de Fitzgerald, padrão em comunicação alternativa.</p></div>
+          </article>
+          <article class="tour-card" style="--accent:var(--talk)">
+            <img src="assets/site/tela-falar.webp" alt="Tela de legenda ao vivo e modo mesa" loading="lazy">
+            <div><h3>Legenda ao vivo</h3><p>A fala da outra pessoa vira texto. No modo mesa, a legenda gira para quem está do outro lado do balcão.</p></div>
+          </article>
+          <article class="tour-card" style="--accent:var(--radar)">
+            <img src="assets/site/tela-radar.webp" alt="Radar de sons no tema escuro" loading="lazy">
+            <div><h3>Radar de sons</h3><p>Batida na porta, alarme e alguém chamando seu nome viram cor na tela e vibração.</p></div>
+          </article>
+          <article class="tour-card" style="--accent:var(--sos)">
+            <img src="assets/site/tela-sos.webp" alt="Cartão de emergência em amarelo e preto" loading="lazy">
+            <div><h3>SOS</h3><p>Cartão de emergência em tela cheia que fala por você, liga para o SAMU e manda sua localização para um contato.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Experimente: monte a frase aqui mesmo -->
+    <section class="band band--paper try" aria-labelledby="t-try">
+      <div class="wrap try-grid">
+        <div class="reveal">
+          <h2 id="t-try">Experimente agora.</h2>
+          <p class="band-lead">Toque nas figuras na ordem que quiser. O MUDA monta a frase em português correto e fala em voz alta.</p>
+        </div>
+        <div class="try-box reveal">
+          <div class="visor try-visor">
+            <p id="try-text" class="visor-text is-empty" aria-live="polite">Toque nas figuras abaixo.</p>
+            <div class="row">
+              <button id="try-speak" class="key key--signal grow" type="button"><svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg> Falar</button>
+              <button id="try-clear" class="key key--icon" type="button" aria-label="Limpar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+          </div>
+          <div id="try-board" class="try-board"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Para quem: carrossel de pessoas -->
+    <section id="pessoas" class="band people" aria-labelledby="t-pessoas">
+      <div class="wrap">
+        <div class="carousel-head">
+          <h2 id="t-pessoas" class="reveal">Um app que muda de forma para cada pessoa.</h2>
+          <div class="carousel-arrows">
+            <button class="key key--icon key--onDark" type="button" data-carousel="prev" aria-label="Anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="key key--icon key--onDark" type="button" data-carousel="next" aria-label="Próximo"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <p class="band-lead reveal">Na primeira vez, a pessoa diz quem vai usar. O Modo Camaleão coloca na frente as ferramentas certas e ajusta tamanho, contraste e movimento.</p>
+      </div>
+      <div class="carousel" tabindex="0" aria-label="Perfis atendidos">
+        <article class="person" style="--accent:var(--talk)"><span class="tag">Surdez</span><h3>Bruno é surdo e usa Libras.</h3><p>No balcão do posto de saúde, a fala da atendente vira legenda, e o celular vibra quando chamam o nome dele.</p></article>
+        <article class="person" style="--accent:#7A1FA2"><span class="tag">Perda auditiva</span><h3>Dona Lúcia ouve cada vez menos.</h3><p>Ela não perde mais o interfone: a batida vira cor na tela. E a neta fala devagar com a legenda grande.</p></article>
+        <article class="person" style="--accent:var(--board)"><span class="tag">Sem fala oral</span><h3>Ana teve um AVC e perdeu a fala.</h3><p>Ela entende tudo, mas não consegue responder. Com três figuras, pede remédio na farmácia.</p></article>
+        <article class="person" style="--accent:#B0185A"><span class="tag">Autismo e afasia</span><h3>Davi se comunica melhor por figuras.</h3><p>O modo calmo tira as animações, e as figuras nunca mudam de lugar, para criar memória.</p></article>
+        <article class="person" style="--accent:var(--radar)"><span class="tag">Mobilidade</span><h3>Seu Pedro tem tremor nas mãos.</h3><p>Botões de 72 pixels e a varredura: as figuras se acendem sozinhas e um toque em qualquer lugar escolhe.</p></article>
+        <article class="person" style="--accent:#8A6A00"><span class="tag">Baixa visão</span><h3>Marta enxerga pouco.</h3><p>Texto grande, alto contraste e botões de 72 pixels. A frase que ela monta aparece enorme na tela e é falada em voz alta.</p></article>
+      </div>
+      <p class="wrap people-note">Pessoas ilustrativas, criadas para explicar o uso. O app ainda não foi testado com usuários.</p>
+    </section>
+
+    <!-- 7. Diferenciais -->
+    <section class="band band--paper" aria-labelledby="t-dif">
+      <div class="wrap">
+        <h2 id="t-dif" class="reveal">Feito para funcionar onde a pessoa está.</h2>
+        <div class="features">
+          <div class="feature reveal"><b>Sem internet</b><p>O app Android leva tudo dentro: telas, figuras, fonte e a voz do próprio aparelho.</p></div>
+          <div class="feature reveal"><b>Gratuito e aberto</b><p>Sem assinatura, sem cadastro e com o código público para qualquer escola ou ONG adaptar.</p></div>
+          <div class="feature reveal"><b>Dados no aparelho</b><p>Nada vai para servidor. O cartão de SOS só sai do celular com um toque da pessoa.</p></div>
+          <div class="feature reveal"><b>Legível de verdade</b><p>Fonte criada para baixa visão, contraste de pelo menos 5,2:1 e botões grandes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Trajetória e prêmios -->
+    <section id="trajetoria" class="band timeline-band" aria-labelledby="t-traj">
+      <div class="wrap">
+        <h2 id="t-traj" class="reveal">Trajetória</h2>
+        <p class="band-lead reveal">Começou como um botão que fazia o celular falar. Virou um hub.</p>
+        <ol id="timeline" class="timeline-x"></ol>
+        <div id="awards" class="awards" hidden>
+          <h3>Prêmios e reconhecimentos</h3>
+          <ul id="awards-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Baixar -->
+    <section id="baixar" class="band band--paper download" aria-labelledby="t-baixar">
+      <div class="wrap download-grid">
+        <div class="reveal">
+          <h2 id="t-baixar">Leve no bolso.</h2>
+          <p class="band-lead">Aponte a câmera do celular para o código e instale o app Android, ou use direto no navegador.</p>
+          <div class="hero-actions">
+            <a class="key key--primary" href="https://github.com/JoaoVyc/M.U.D.A/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar APK</a>
+            <a class="key key--ghost" href="index.html">Abrir no navegador</a>
+            <a class="key key--ghost" href="pitch.html">Ver a demonstração</a>
+          </div>
+        </div>
+        <figure class="qr reveal">
+          <img src="assets/site/qr-apk.svg" alt="Código QR para baixar o aplicativo Android" width="220" height="220">
+          <figcaption>APK para Android</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 10. Equipe -->
+    <section class="band team-band" aria-labelledby="t-equipe">
+      <div class="wrap">
+        <h2 id="t-equipe" class="reveal">Quem faz</h2>
+        <ul class="team">
+          <li class="reveal"><span class="avatar" aria-hidden="true">M</span><b>Matheus Sobolewski Torquato</b><span>Engenharia de Software, UniSenaiPR</span></li>
+          <li class="reveal"><span class="avatar" aria-hidden="true">J</span><b>João Vyctor Caldas de Souza</b><span>Engenharia de Software, UniSenaiPR</span></li>
+          <li class="reveal"><span class="avatar" aria-hidden="true">K</span><b>Kauê Gustavo Fagundes Brasil</b><span>Engenharia de Software, UniSenaiPR</span></li>
+        </ul>
+        <p class="band-lead reveal">Quer levar o MUDA para uma escola, clínica ou projeto social? O código é aberto no <a href="https://github.com/JoaoVyc/M.U.D.A">GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>MUDA Hub · projeto acadêmico de código aberto (licença MIT). Pictogramas OpenMoji (CC BY-SA 4.0). Fonte Atkinson Hyperlegible Next, do Braille Institute.</p>
+      <p>Fontes dos números: OMS (2021) e IBGE, Censo Demográfico 2022: pessoas com deficiência (2025).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+/* MUDA Hub · site de apresentação.
+   Mesmos tokens do app. Cenas presas na tela (position: sticky) recebem
+   o progresso da rolagem em --p (0 a 1), calculado em js/site.js.
+   Com "reduzir movimento", tudo fica parado na posição final. */
+
+body.site { background: var(--visor); color: var(--visor-ink); overflow-x: clip; }
+.site .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--s5); }
+
+/* ---------- Navegação ---------- */
+.site-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; gap: var(--s4);
+  padding: calc(var(--safe-top) + var(--s2)) var(--s5) var(--s2);
+  color: var(--visor-ink);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.site-nav.is-solid {
+  background: rgba(13, 27, 61, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.site-nav .brand small { color: var(--visor-ink-2); }
+.site-nav nav { display: flex; gap: var(--s5); margin-left: auto; }
+.site-nav nav a { color: var(--visor-ink-2); text-decoration: none; font-weight: 700; font-size: var(--t-sm); }
+.site-nav nav a:hover { color: var(--visor-ink); }
+.nav-cta { min-height: 40px; font-size: var(--t-sm); }
+@media (max-width: 52rem) { .site-nav nav { display: none; } .nav-cta { margin-left: auto; } }
+
+.key--onDark { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+@media (hover: hover) { .key--onDark:hover { background: rgba(255, 255, 255, 0.2); } }
+
+/* ---------- Faixas ---------- */
+.band { padding: clamp(4rem, 12vw, 9rem) 0; }
+.band h2, .converge-title, .tour-head h2 {
+  font-size: clamp(2.1rem, 5.4vw, 4.2rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 18ch;
+}
+.band-lead { margin-top: var(--s4); font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.45; max-width: 40rem; color: var(--visor-ink-2); }
+.band--paper { background: var(--bg); color: var(--ink); }
+.band--paper .band-lead { color: var(--ink-2); }
+.band-lead a { color: inherit; text-underline-offset: 4px; }
+
+/* Revelar ao entrar na tela */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 1. Abertura ---------- */
+.hero { height: 220vh; position: relative; }
+.hero-sticky {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s6);
+  max-width: 76rem; margin: 0 auto; padding: 5rem var(--s5) var(--s5);
+}
+.hero-copy {
+  opacity: calc(1 - var(--p, 0) * 1.6);
+  transform: translateY(calc(var(--p, 0) * -60px));
+}
+.hero-kicker { color: var(--signal); font-weight: 800; font-size: var(--t-md); }
+.hero h1 { margin-top: var(--s3); font-size: clamp(2.8rem, 7.2vw, 6.2rem); line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
+.hero-lead { margin-top: var(--s4); font-size: clamp(1.1rem, 1.7vw, 1.35rem); color: var(--visor-ink-2); max-width: 30rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+
+.hero-stage { position: relative; height: min(78vh, 46rem); display: grid; place-items: center; }
+.device {
+  position: relative; z-index: 2;
+  width: min(19rem, 62vw); aspect-ratio: 360 / 779;
+  padding: 9px; border-radius: 44px; background: #000;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1.5px #2B3A62;
+  transform: scale(calc(1 - var(--p, 0) * 0.12)) translateY(calc(var(--p, 0) * -20px));
+}
+.device img { width: 100%; height: 100%; object-fit: cover; border-radius: 35px; }
+
+/* As figuras começam encostadas no celular e se afastam com a rolagem */
+.float-pic {
+  --spread: calc(12.5rem + var(--p, 0) * 22rem);
+  position: absolute; z-index: 3; left: 50%; top: 50%;
+  display: grid; justify-items: center; gap: 2px;
+  width: 6.4rem; padding: var(--s2) var(--s1);
+  border-radius: var(--r-card); background: var(--c-bg); color: var(--ink);
+  font-weight: 800; font-size: var(--t-sm);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transform:
+    translate(-50%, -50%)
+    translate(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread) * 0.8))
+    rotate(calc(var(--r) * (1 + var(--p, 0) * 2)))
+    scale(calc(1 - var(--p, 0) * 0.25));
+  opacity: calc(1 - var(--p, 0) * 0.9);
+}
+.float-pic img { width: 3.4rem; height: 3.4rem; }
+@media (max-width: 52rem) {
+  .hero { height: 200vh; }
+  .hero-sticky { grid-template-columns: 1fr; align-content: start; gap: var(--s4); padding-top: 5.5rem; }
+  .hero-stage { height: 52vh; }
+  .device { width: min(12.5rem, 52vw); border-radius: 32px; padding: 7px; }
+  .device img { border-radius: 26px; }
+  .float-pic { width: 4.6rem; font-size: var(--t-xs); --spread: calc(7.6rem + var(--p, 0) * 12rem); }
+  .float-pic img { width: 2.4rem; height: 2.4rem; }
+}
+
+/* ---------- 2. Números ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s6); margin-top: var(--s7); }
+.stat strong { display: block; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.stat p { margin-top: var(--s3); font-size: var(--t-lg); }
+.stat cite { display: block; margin-top: var(--s2); font-style: normal; font-size: var(--t-sm); color: var(--ink-2); }
+.stats + .band-lead { margin-top: var(--s7); }
+
+/* ---------- 3. Peças que se juntam ---------- */
+.converge { height: 240vh; position: relative; background: var(--visor); }
+.converge-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.converge-title { position: absolute; top: 14vh; left: 0; right: 0; margin: 0 auto; text-align: center; max-width: none; padding: 0 var(--s4); }
+.converge-title span { color: var(--signal); opacity: clamp(0, calc(var(--p, 0) * 2.4 - 1.2), 1); }
+.converge-field { position: relative; width: 100%; height: 60vh; margin-top: 18vh; }
+.piece {
+  --gap: calc((1 - min(var(--p, 0) * 1.4, 1)) * min(36vw, 26rem));
+  position: absolute; left: 50%; top: 50%;
+  padding: var(--s3) var(--s5); border-radius: var(--r-pill);
+  background: var(--c); color: #FFFFFF; font-weight: 800; font-size: clamp(1rem, 2vw, 1.4rem); white-space: nowrap;
+  transform: translate(-50%, -50%) translate(calc(var(--x) * var(--gap)), calc(var(--y) * var(--gap) * 0.55)) scale(calc(1 - min(var(--p, 0) * 1.4, 1) * 0.55));
+  opacity: calc(1 - max(0, var(--p, 0) * 1.4 - 0.85) * 6);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+.hub {
+  position: absolute; left: 50%; top: 50%; width: 8rem; height: 8rem;
+  transform: translate(-50%, -50%) scale(calc(0.3 + max(0, var(--p, 0) - 0.45) * 2.2));
+  opacity: clamp(0, calc(var(--p, 0) * 3 - 1.5), 1);
+}
+.hub svg { width: 100%; height: 100%; filter: drop-shadow(0 20px 40px rgba(255, 212, 0, 0.35)); }
+
+/* ---------- 4. Tour: carrossel horizontal guiado pela rolagem ---------- */
+.tour { height: 420vh; position: relative; background: var(--bg); color: var(--ink); }
+.tour-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.tour-head { display: flex; align-items: end; justify-content: space-between; gap: var(--s4); max-width: 72rem; width: 100%; margin: 0 auto; padding: 4rem var(--s5) 0; }
+.tour-progress { flex: 0 0 9rem; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.tour-progress span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--ink); }
+.tour-track {
+  display: flex; gap: var(--s5); margin-top: var(--s5);
+  padding: 0 max(var(--s5), calc((100vw - 72rem) / 2 + var(--s5)));
+  transform: translateX(calc(var(--p, 0) * var(--travel, 0px) * -1));
+  will-change: transform;
+}
+.tour-card {
+  flex: 0 0 min(40rem, 84vw);
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s5); align-items: center;
+  padding: var(--s5); border-radius: 28px; background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+.tour-card img { width: clamp(8rem, 16vw, 13rem); height: auto; border-radius: 22px; box-shadow: 0 16px 40px rgba(13, 27, 61, 0.18); }
+.tour-card h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; }
+.tour-card h3::before { content: ''; display: block; width: 2.4rem; height: 6px; border-radius: 3px; background: var(--accent); margin-bottom: var(--s3); }
+.tour-card p { margin-top: var(--s3); font-size: var(--t-lg); color: var(--ink-2); }
+@media (max-width: 40rem) {
+  .tour-card { grid-template-columns: 1fr; justify-items: start; padding: var(--s4); }
+  .tour-card img { width: 9rem; }
+  .tour-card p { font-size: var(--t-md); }
+}
+
+/* ---------- 5. Experimente ---------- */
+.try-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+@media (max-width: 52rem) { .try-grid { grid-template-columns: 1fr; gap: var(--s5); } }
+.try-visor .visor-text { min-height: 2.6em; font-size: var(--t-xl); }
+.try-visor .row { margin-top: var(--s3); }
+.try-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); }
+.try-board .pic { min-height: 6.4rem; }
+
+/* ---------- 6. Pessoas (carrossel com arrasto) ---------- */
+.people { background: var(--visor); }
+.carousel-head { display: flex; align-items: end; justify-content: space-between; gap: var(--s4); }
+.carousel-arrows { display: flex; gap: var(--s2); flex: none; }
+.carousel {
+  display: flex; gap: var(--s4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-top: var(--s6); padding: var(--s2) max(var(--s5), calc((100vw - 72rem) / 2 + var(--s5)));
+  scroll-padding: 0 max(var(--s5), calc((100vw - 72rem) / 2 + var(--s5)));
+  cursor: grab;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.carousel:focus-visible { box-shadow: inset 0 0 0 3px var(--signal); border-radius: 0; }
+.person {
+  flex: 0 0 min(22rem, 80vw); scroll-snap-align: start;
+  min-height: 22rem; padding: var(--s5); border-radius: 28px;
+  background: #16244A; display: flex; flex-direction: column;
+  transition: transform 0.3s ease;
+}
+.person .tag { align-self: flex-start; padding: 4px var(--s3); border-radius: var(--r-pill); background: var(--accent); color: #FFFFFF; font-weight: 800; font-size: var(--t-sm); }
+.person h3 { margin-top: auto; padding-top: var(--s6); font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -0.02em; }
+.person p { margin-top: var(--s3); color: var(--visor-ink-2); }
+.people-note { margin-top: var(--s4); color: var(--visor-ink-2); font-size: var(--t-sm); }
+
+/* ---------- 7. Diferenciais ---------- */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s6) var(--s5); margin-top: var(--s7); }
+.feature b { display: block; font-size: var(--t-xl); letter-spacing: -0.02em; }
+.feature b::before { content: ''; display: block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(13, 27, 61, 0.9); margin-bottom: var(--s3); }
+.feature p { margin-top: var(--s2); color: var(--ink-2); font-size: var(--t-lg); }
+
+/* ---------- 8. Trajetória (linha do tempo horizontal) ---------- */
+.timeline-band { background: var(--visor); }
+.timeline-x {
+  list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr);
+  gap: var(--s4); overflow-x: auto; margin-top: var(--s6); padding-bottom: var(--s3);
+  scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.timeline-x li { scroll-snap-align: start; position: relative; padding-top: var(--s5); }
+.timeline-x li::before { content: ''; position: absolute; top: 0.45rem; left: 0; right: calc(var(--s4) * -1); height: 2px; background: #2B3A62; }
+.timeline-x li::after { content: ''; position: absolute; top: 0; left: 0; width: 1rem; height: 1rem; border-radius: 50%; background: #2B3A62; box-shadow: 0 0 0 4px var(--visor); }
+.timeline-x li.is-now::after { background: var(--signal); }
+.timeline-x time { font-weight: 800; color: var(--signal); }
+.timeline-x h3 { margin-top: var(--s1); font-size: var(--t-xl); letter-spacing: -0.02em; }
+.timeline-x p { margin-top: var(--s2); color: var(--visor-ink-2); }
+.awards { margin-top: var(--s7); }
+.awards h3 { font-size: var(--t-xl); }
+.awards ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s3); margin-top: var(--s4); }
+.awards li { padding: var(--s4); border-radius: var(--r-panel); background: #16244A; }
+.awards li b { display: block; font-size: var(--t-lg); }
+.awards li span { color: var(--visor-ink-2); }
+
+/* ---------- 9. Baixar ---------- */
+.download-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s7); align-items: center; }
+@media (max-width: 52rem) { .download-grid { grid-template-columns: 1fr; } }
+.qr { margin: 0; padding: var(--s4); border-radius: 28px; background: #FFFFFF; text-align: center; color: #0D1B3D; justify-self: center; }
+.qr img { width: 13rem; height: 13rem; }
+.qr figcaption { margin-top: var(--s2); font-weight: 800; }
+
+/* ---------- 10. Equipe ---------- */
+.team-band { background: var(--visor); }
+.team { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s5); margin-top: var(--s6); }
+.team li { display: grid; gap: 2px; }
+.team .avatar { display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: var(--s3); border-radius: 50%; background: var(--signal); color: var(--on-signal); font-weight: 800; font-size: var(--t-xl); }
+.team b { font-size: var(--t-lg); }
+.team span:last-child { color: var(--visor-ink-2); }
+
+.site-foot { padding: var(--s6) 0 calc(var(--safe-bottom) + var(--s6)); border-top: 1px solid #2B3A62; color: var(--visor-ink-2); font-size: var(--t-sm); }
+.site-foot p + p { margin-top: var(--s2); }
+
+/* ---------- Movimento reduzido: tudo parado na posição final ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero, .converge { height: auto; }
+  .hero-sticky, .converge-sticky { position: relative; height: auto; min-height: 100svh; }
+  .tour { height: auto; }
+  .tour-sticky { position: relative; height: auto; padding: 4rem 0; }
+  .tour-track { transform: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .tour-card { scroll-snap-align: start; }
+  .reveal { opacity: 1; transform: none; }
+}

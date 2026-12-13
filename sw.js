@@ -5,13 +5,16 @@
    A fonte e os pictogramas são arquivos locais: nada depende de outro site.
    Ao mudar a lista de arquivos, aumente a versão abaixo. */
 
-const VERSION = 'muda-hub-v2';
+const VERSION = 'muda-hub-v3';
 const APP_CACHE = `${VERSION}-app`;
 
 const APP_FILES = [
   './',
   './index.html',
   './pitch.html',
+  './apresentacao.html',
+  './css/site.css',
+  './js/site.js',
   './manifest.json',
   './css/fonts.css',
   './css/tokens.css',
