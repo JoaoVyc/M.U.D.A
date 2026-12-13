@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUDA Hub · apresentação</title>
+  <meta name="description" content="Pitch do MUDA Hub: tecnologia assistiva gratuita que reúne fala, legendas, figuras, avisos de som e SOS.">
+  <meta name="theme-color" content="#0D1B3D">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pitch.css">
+</head>
+<body class="pitch">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD400"/><circle cx="21" cy="32" r="6.5" fill="#0D1B3D"/><path d="M32 20a16 16 0 0 1 0 24M41 13a26 26 0 0 1 0 38" fill="none" stroke="#0D1B3D" stroke-width="6" stroke-linecap="round"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="pitch-top">
+    <a class="brand" href="#conteudo"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>MUDA <small>Hub</small></span></a>
+    <nav aria-label="Seções">
+      <a href="#problema">Problema</a>
+      <a href="#mercado">O que existe</a>
+      <a href="#jornada">Jornada</a>
+      <a href="#solucao">Solução</a>
+      <a href="#transparencia">O que falta</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- Abertura: o próprio app, ao vivo -->
+    <div class="hero-band">
+      <div class="wrap">
+        <section class="hero" aria-labelledby="titulo">
+          <div>
+            <h1 id="titulo">Falar, ouvir, avisar e pedir ajuda no mesmo lugar.</h1>
+            <p class="lead">O MUDA Hub é uma tecnologia assistiva gratuita para pessoas surdas, com deficiência auditiva, sem fala oral, com baixa visão ou mobilidade reduzida. Roda no celular, sem cadastro e sem internet: no navegador ou como aplicativo Android.</p>
+            <div class="scenes" role="group" aria-label="Cenas da demonstração">
+              <button class="scene" type="button" data-scene="A"><span class="letter">A</span><span><b>Na farmácia, sem conseguir falar</b><span>Três figuras viram a frase “Estou sentindo uma dor forte na cabeça”.</span></span></button>
+              <button class="scene" type="button" data-scene="B"><span class="letter">B</span><span><b>No balcão, sem ouvir</b><span>A fala do atendente vira legenda, e o app avisa quando chamam seu nome.</span></span></button>
+              <button class="scene" type="button" data-scene="C"><span class="letter">C</span><span><b>Numa emergência</b><span>O cartão SOS mostra seus dados e pede ajuda em voz alta.</span></span></button>
+            </div>
+            <div class="hero-links">
+              <a class="key key--signal" href="index.html">Abrir o app</a>
+              <a id="apk-link" class="key" href="https://github.com/JoaoVyc/M.U.D.A/releases/latest">Baixar para Android</a>
+              <button class="key" type="button" data-scene="reset">Reiniciar demonstração</button>
+            </div>
+          </div>
+          <div>
+            <div class="phone">
+              <iframe id="app-frame" src="index.html?demo=1&amp;embed=1#inicio" title="Protótipo do MUDA Hub em modo demonstração" allow="microphone; autoplay; geolocation"></iframe>
+            </div>
+            <p class="phone-caption">App real em modo demonstração: dados fictícios, sem internet e sem microfone. Teclas <span class="kbd">A</span> <span class="kbd">B</span> <span class="kbd">C</span> <span class="kbd">R</span></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Problema -->
+    <section id="problema" class="band band--alt" aria-labelledby="t-problema">
+      <div class="wrap">
+        <h2 id="t-problema">A barreira de comunicação é grande e cresce</h2>
+        <p class="lead">E ela não se resolve só com texto escrito: para muitas pessoas surdas, a primeira língua é a Libras.</p>
+        <div class="facts">
+          <div class="fact">
+            <strong>1,5 bilhão</strong>
+            <p>de pessoas no mundo têm algum grau de perda auditiva. A estimativa é chegar a cerca de 2,5 bilhões em 2050.</p>
+            <cite>Organização Mundial da Saúde, 2021</cite>
+          </div>
+          <div class="fact">
+            <strong>14,4 milhões</strong>
+            <p>de pessoas com deficiência no Brasil, 7,3% da população de 2 anos ou mais.</p>
+            <cite>IBGE, Censo 2022 (publicado em 2025)</cite>
+          </div>
+          <div class="fact">
+            <strong>21,3% contra 5,2%</strong>
+            <p>é a taxa de analfabetismo entre pessoas com deficiência, comparada à das pessoas sem deficiência.</p>
+            <cite>IBGE, Censo 2022 (publicado em 2025)</cite>
+          </div>
+          <div class="fact fact--estimate">
+            <strong>Cerca de 70%</strong>
+            <p>dos surdos brasileiros têm dificuldade para compreender o português, segundo estimativa de uma empresa do setor (não é dado oficial).</p>
+            <cite>Hand Talk, citada pela Exame em 2016</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O que existe -->
+    <section id="mercado" class="band" aria-labelledby="t-mercado">
+      <div class="wrap">
+        <h2 id="t-mercado">Hoje, cada aplicativo resolve um pedaço</h2>
+        <p class="lead">Analisamos nove soluções pela documentação oficial de cada uma. Quem precisa de mais de uma função alterna entre aplicativos, cadastros e preços diferentes. Os produtos maduros são melhores que o nosso no que fazem; o que propomos é a integração.</p>
+        <div class="matrix-scroll">
+          <table class="matrix">
+            <caption class="sr-only">Funções documentadas em cada solução</caption>
+            <thead>
+              <tr><th scope="col">Solução</th><th scope="col">Voz</th><th scope="col">Legenda ao vivo</th><th scope="col">Figuras</th><th scope="col">Acesso motor</th><th scope="col">Avisos de som</th><th scope="col">Libras</th><th scope="col">SOS</th><th scope="col">Gratuito</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Proloquo<span>AssistiveWare</span></th><td class="yes">Sim</td><td class="no">—</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">Não</td></tr>
+              <tr><th scope="row">Livox<span>Brasil</span></th><td class="yes">Sim</td><td class="part">?</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">Não</td></tr>
+              <tr><th scope="row">LetMeTalk</th><td class="yes">Sim</td><td class="no">—</td><td class="yes">Sim</td><td class="part">?</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td></tr>
+              <tr><th scope="row">TexCom</th><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="part">?</td><td class="no">—</td><td class="no">—</td><td class="part">Parcial</td><td class="yes">Sim</td></tr>
+              <tr><th scope="row">Android<span>Transcrição e Notificações de som</span></th><td class="no">—</td><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td></tr>
+              <tr><th scope="row">Hand Talk</th><td class="no">—</td><td class="part">Parcial</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td><td class="no">—</td><td class="yes">Sim</td></tr>
+              <tr><th scope="row">VLibras<span>Governo federal</span></th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td><td class="no">—</td><td class="yes">Sim</td></tr>
+              <tr><th scope="row">ACAT<span>Intel, criado com Stephen Hawking</span></th><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">Sim</td></tr>
+              <tr class="ours"><th scope="row">MUDA Hub<span>protótipo</span></th><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Estimativa</td><td class="part">Via VLibras</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:var(--s2)">“—” quer dizer fora do escopo declarado do produto, e “?”, não informado nas fontes. Dados de outubro de 2026, sem testes práticos dos produtos pagos.</p>
+      </div>
+    </section>
+
+    <!-- Jornada -->
+    <section id="jornada" class="band band--alt" aria-labelledby="t-jornada">
+      <div class="wrap">
+        <h2 id="t-jornada">Começamos com um app que só falava</h2>
+        <p class="lead">A primeira versão convertia texto em voz. Ela ajudava quem não fala, mas não ajudava quem não ouve. Esse diagnóstico mudou o projeto.</p>
+        <ol class="timeline">
+          <li><time>2025</time><h3>Prova de conceito</h3><p>MIT App Inventor, em blocos: o botão faz o celular falar o texto.</p></li>
+          <li><time>2025</time><h3>MUDA v1</h3><p>Android em Kotlin: três telas, frases prontas e frases salvas.</p></li>
+          <li><time>2026</time><h3>Diagnóstico</h3><p>Pesquisa, leis e nove soluções comparadas. Faltavam legenda, figuras, avisos e SOS.</p></li>
+          <li class="now"><time>2026</time><h3>MUDA Hub</h3><p>Hub modular, adaptado ao perfil, que funciona no navegador e offline.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Solução -->
+    <section id="solucao" class="band" aria-labelledby="t-solucao">
+      <div class="wrap">
+        <h2 id="t-solucao">Quatro ferramentas que se reorganizam para cada pessoa</h2>
+        <p class="lead">Na primeira vez, a pessoa diz quem vai usar. O Modo Camaleão coloca primeiro as ferramentas certas e, para mobilidade reduzida, aumenta os botões para 72 pixels.</p>
+        <div class="mini-board" aria-label="Exemplo do quadro de figuras">
+          <span class="pic c-urgente"><img src="assets/pics/1F915.svg" alt=""><span class="label">Dor</span></span>
+          <span class="pic c-coisa"><img src="assets/pics/E31D.svg" alt=""><span class="label">Cabeça</span></span>
+          <span class="pic c-desc"><img src="assets/pics/1F4A5.svg" alt=""><span class="label">Forte</span></span>
+          <span class="pic c-acao"><img src="assets/pics/270B.svg" alt=""><span class="label">Esperar</span></span>
+        </div>
+        <p class="legend"><span class="c-social">Social</span><span class="c-acao">Ação</span><span class="c-desc">Como é</span><span class="c-coisa">Coisa</span><span class="c-lugar">Lugar</span><span class="c-urgente">Urgente</span></p>
+        <p class="hint" style="margin-top:var(--s2)">As cores seguem a Chave de Fitzgerald, padrão em comunicação alternativa: cada classe de palavra tem uma cor, o que ajuda a achar a figura mais rápido.</p>
+        <div class="modules">
+          <article class="module" style="--accent:var(--c-talk)">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Falar e ouvir</h3>
+            <p>Texto vira voz; a voz do outro vira legenda.</p>
+            <ul><li>Sugestões enquanto digita</li><li>Modo mesa: a legenda vira para quem está à frente</li><li>Aviso quando dizem seu nome</li></ul>
+          </article>
+          <article class="module" style="--accent:var(--c-board)">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Quadro de figuras</h3>
+            <p>Para quem tem afasia, autismo ou dificuldade para escrever.</p>
+            <ul><li>Figuras sempre no mesmo lugar, coloridas pela classe da palavra</li><li>Frases montadas em português correto</li><li>Varredura: dá para usar com um botão só</li></ul>
+          </article>
+          <article class="module" style="--accent:var(--c-radar)">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>Radar sonoro</h3>
+            <p>Sons fortes viram cor na tela e vibração.</p>
+            <ul><li>Batida, voz, som contínuo e alarme</li><li>Padrão de alarme de incêndio (três toques)</li><li>Cor sólida, sem luz piscando</li></ul>
+          </article>
+          <article class="module" style="--accent:var(--c-sos)">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>SOS</h3>
+            <p>Cartão de emergência em tela cheia.</p>
+            <ul><li>Fala a mensagem e escuta a resposta</li><li>Liga para 192, 190, 193 e para o contato</li><li>Envia a localização pelo WhatsApp</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparência -->
+    <section id="transparencia" class="band band--alt" aria-labelledby="t-transp">
+      <div class="wrap">
+        <h2 id="t-transp">O que já é real e o que ainda falta</h2>
+        <div class="ledger">
+          <section>
+            <h3>Já funciona</h3>
+            <ul>
+              <li>Aplicativo Android (APK) que funciona sem internet, além da versão no navegador</li>
+              <li>Pictogramas próprios no app (OpenMoji), iguais em qualquer celular, coloridos pela Chave de Fitzgerald</li>
+              <li>Requisitos tirados da literatura, das leis e do comparativo</li>
+              <li>Contraste de pelo menos 5,2:1 em todos os textos e botões de 48 a 72 pixels</li>
+              <li>Dados só no aparelho, com cópia de segurança e opção de apagar tudo</li>
+              <li>Artigo científico no formato da ABNT</li>
+            </ul>
+          </section>
+          <section class="missing">
+            <h3>Ainda falta</h3>
+            <ul>
+              <li>Testar com pessoas de cada perfil, com aprovação do Comitê de Ética</li>
+              <li>Calibrar o radar com gravações reais. Hoje ele é uma estimativa e não substitui um detector certificado</li>
+              <li>Validar o vocabulário com fonoaudiólogos e avaliar pictogramas próprios de CAA, como os do ARASAAC</li>
+              <li>Legenda sem internet depende do pacote de português offline do Android; no navegador, o áudio vai ao fabricante</li>
+              <li>Radar com a tela apagada (exige serviço em segundo plano no Android)</li>
+              <li>Publicar na Play Store com chave de assinatura própria</li>
+            </ul>
+          </section>
+        </div>
+        <p class="lead" style="margin-top:var(--s5)">O projeto se alinha à meta 10.2 dos Objetivos de Desenvolvimento Sustentável da ONU: a inclusão de todas as pessoas, independentemente de deficiência. O impacto só poderá ser afirmado depois dos testes.</p>
+      </div>
+    </section>
+
+    <!-- Perguntas -->
+    <section id="perguntas" class="band" aria-labelledby="t-perguntas">
+      <div class="wrap">
+        <h2 id="t-perguntas">Perguntas que esperamos ouvir</h2>
+        <div class="faq">
+          <details><summary>Vocês testaram com pessoas surdas ou sem fala?</summary><p>Ainda não. O plano de avaliação está no artigo: tarefas, a Escala de Usabilidade do Sistema (SUS) e submissão ao Comitê de Ética, conforme a Resolução CNS 510/2016. Por enquanto, os perfis são hipóteses tiradas da literatura.</p></details>
+          <details><summary>Qual a diferença para o Livox ou o Proloquo?</summary><p>Eles são produtos maduros de comunicação alternativa, com vocabulários enormes e anos de uso. Não competimos em profundidade: juntamos funções que hoje ficam em aplicativos separados, de graça e sem instalar.</p></details>
+          <details><summary>O radar substitui um detector de fumaça?</summary><p>Não. É uma estimativa feita com regras simples sobre o som do microfone, sem validação em campo. Serve como apoio, nunca como único aviso.</p></details>
+          <details><summary>E a privacidade?</summary><p>Não há cadastro nem servidor. Os dados ficam no aparelho. A legenda ao vivo usa o reconhecimento de voz do navegador, que no Chrome e no Edge envia o áudio ao fabricante; o app avisa isso antes do primeiro uso. Os dados de saúde do SOS são sensíveis pela LGPD e nunca saem do aparelho sem um toque do usuário.</p></details>
+          <details><summary>E a Libras?</summary><p>O app pode ligar o VLibras, do governo federal, que traduz o texto da tela para Libras com um avatar. Ele ajuda, mas não substitui um intérprete.</p></details>
+          <details><summary>Funciona sem internet?</summary><p>Sim. O APK para Android leva tudo dentro dele: telas, figuras, fonte e o motor de voz do próprio aparelho. Falar, figuras, radar e SOS funcionam offline. A legenda ao vivo funciona offline quando o português offline está baixado no Android. Só o VLibras precisa de internet.</p></details>
+          <details><summary>Por que um app web dentro do APK, e não Kotlin puro?</summary><p>Um único código roda no navegador, no APK e na página de apresentação. O APK usa o Capacitor para acessar voz, reconhecimento de fala e vibração nativos do Android. Kotlin volta a fazer sentido se precisarmos ouvir sons com a tela apagada.</p></details>
+          <details><summary>Como vão se sustentar?</summary><p>Ainda não definimos. Hoje é um projeto acadêmico, gratuito e de código aberto.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipe e fontes -->
+    <section id="fontes" class="band band--alt" aria-labelledby="t-fontes">
+      <div class="wrap">
+        <h2 id="t-fontes">Equipe e fontes</h2>
+        <p class="team">Matheus Sobolewski Torquato, João Vyctor Caldas de Souza e Kauê Gustavo Fagundes Brasil, estudantes do UniSenaiPR</p>
+        <ol class="sources">
+          <li><a href="https://www.who.int/news/item/02-03-2021-who-1-in-4-people-projected-to-have-hearing-problems-by-2050">OMS: 1 em cada 4 pessoas terá problemas de audição em 2050 (2021)</a></li>
+          <li><a href="https://biblioteca.ibge.gov.br/visualizacao/livros/liv102178.pdf">IBGE: Censo 2022, pessoas com deficiência (2025)</a></li>
+          <li><a href="https://exame.com/pme/hand-talk-os-sinais-das-olimpiadas/">Exame: Hand Talk, os sinais das Olimpíadas (2016)</a></li>
+          <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm">Lei Brasileira de Inclusão (Lei 13.146/2015)</a></li>
+          <li><a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10436.htm">Lei da Libras (Lei 10.436/2002)</a></li>
+          <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei Geral de Proteção de Dados (Lei 13.709/2018)</a></li>
+          <li><a href="https://brasil.un.org/pt-br/sdgs">ONU Brasil: Objetivos de Desenvolvimento Sustentável</a></li>
+          <li><a href="https://www.w3.org/TR/WCAG22/">W3C: Diretrizes de Acessibilidade WCAG 2.2</a></li>
+          <li><a href="https://www.apple.com/au/newsroom/2023/05/assistiveware-ushers-in-next-generation-of-aac-technology">Apple Newsroom: AssistiveWare e o Proloquo (2023)</a></li>
+          <li><a href="https://www.sanitas.com/en/magazine/developments-for-the-future/livox-gives-non-verbal-people-a-voice.html">Sanitas: Livox, a voz de Clara</a></li>
+          <li><a href="https://apps.apple.com/us/app/letmetalk/id919990138">LetMeTalk na App Store</a></li>
+          <li><a href="https://apps.apple.com/us/app/texcom-text-communicator/id6446464059?l=pt-BR">TexCom na App Store</a></li>
+          <li><a href="https://www.android.com/intl/pt_br/accessibility/audio/">Android: ferramentas de áudio (Transcrição Instantânea)</a></li>
+          <li><a href="https://www.handtalk.me/en/app">Hand Talk App</a></li>
+          <li><a href="https://vlibras.gov.br/">VLibras</a></li>
+          <li><a href="https://intel.com/content/www/us/en/developer/tools/open/acat/overview.html">Intel ACAT</a></li>
+          <li><a href="https://prefeitura.poa.br/smseg/noticias/guarda-municipal-responde-chamada-de-emergencia-whatsapp-de-cidadao-surdo">Porto Alegre: emergência por WhatsApp para cidadão surdo (2025)</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">MDN: SpeechRecognition</a></li>
+          <li><a href="https://www.brailleinstitute.org/freefont/">Braille Institute: fonte Atkinson Hyperlegible</a></li>
+          <li><a href="https://praacticalaac.org/strategy/communication-boards-colorful-considerations/">PrAACtical AAC: cores na comunicação alternativa (Chave de Fitzgerald)</a></li>
+          <li><a href="https://openmoji.org/">OpenMoji: pictogramas abertos (CC BY-SA 4.0)</a></li>
+          <li><a href="https://capacitorjs.com/">Capacitor: app Android a partir de código web</a></li>
+        </ol>
+        <p class="pitch-foot">A lista completa de referências, no formato da ABNT, está no artigo do projeto.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* Controla as cenas do app que está dentro da moldura (mesma origem). */
+    (function () {
+      var frame = document.getElementById('app-frame');
+      function send(scene) {
+        try { frame.contentWindow.postMessage({ muda: 'scene', scene: scene }, location.origin); } catch (e) {}
+        if (scene !== 'reset' && frame.getBoundingClientRect().top < 0) frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      document.querySelectorAll('[data-scene]').forEach(function (button) {
+        button.addEventListener('click', function () { send(button.dataset.scene); });
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select')) return;
+        var key = event.key.toUpperCase();
+        if (key === 'A' || key === 'B' || key === 'C') send(key);
+        if (key === 'R') send('reset');
+      });
+    })();
+  </script>
+</body>
+</html>

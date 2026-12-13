@@ -1,0 +1,132 @@
+/* MUDA Hub · tokens de design.
+   Ideia central: a "prancha de comunicação" usada em CAA. Cartões coloridos
+   pela classe da palavra (Chave de Fitzgerald modificada), um visor escuro
+   onde a frase aparece e o amarelo de sinalização para tudo que pede atenção.
+   Acabamento inspirado nas diretrizes da Apple (HIG): títulos grandes, listas
+   agrupadas, barra de abas flutuante com material translúcido, botões em
+   cápsula. O contraste fica acima do que a Apple pede: >= 5,2:1 em todo texto. */
+
+:root {
+  /* Base */
+  --bg: #F2F3F7;          /* fundo agrupado, como o dos Ajustes do iPhone */
+  --surface: #FFFFFF;
+  --surface-2: #E8EAF0;
+  --ink: #0D1B3D;         /* azul-marinho: texto principal (16,9:1 sobre branco) */
+  --ink-2: #3B4763;       /* texto secundário (9,3:1 sobre branco, 7,6:1 sobre --bg) */
+  --line: #D3D8E2;
+  --line-strong: #0D1B3D;
+  --material: rgba(242, 243, 247, 0.86);  /* barras translúcidas */
+  --material-line: rgba(13, 27, 61, 0.10);
+  --shadow-float: 0 8px 30px rgba(13, 27, 61, 0.14), 0 1px 3px rgba(13, 27, 61, 0.10);
+
+  /* Visor (janela da mensagem) */
+  --visor: #0D1B3D;
+  --visor-ink: #FFFFFF;
+  --visor-ink-2: #C9D2E6;
+  --visor-line: #2B3A62;
+
+  /* Sinal */
+  --signal: #FFD400;      /* amarelo de sinalização */
+  --on-signal: #0D1B3D;   /* 11,8:1 */
+  --sos: #C8102E;         /* 5,9:1 com branco */
+  --on-sos: #FFFFFF;
+
+  /* Ferramentas */
+  --talk: #2457D6;        /* 6,2:1 com branco */
+  --board: #007A68;       /* 5,3:1 com branco */
+  --radar: #9A3D00;       /* 6,9:1 com branco */
+
+  /* Chave de Fitzgerald: fundo do cartão e borda */
+  --social-bg: #FCE3EE;  --social-edge: #B0185A;
+  --acao-bg: #DCF2E2;    --acao-edge: #1B7A3A;
+  --desc-bg: #DCEAFB;    --desc-edge: #1F5FBF;
+  --coisa-bg: #FFE7CC;   --coisa-edge: #B55400;
+  --lugar-bg: #ECE2F8;   --lugar-edge: #6A36A6;
+  --pessoa-bg: #FFF2B8;  --pessoa-edge: #8A6A00;
+  --urgente-bg: #FADBDB; --urgente-edge: #B3261E;
+  --plain-bg: #FFFFFF;   --plain-edge: #8A94A8;
+
+  /* Tipografia: uma só família, escala de terça maior (1,25) */
+  --font: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --t-xs: 0.8rem;
+  --t-sm: 0.889rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+
+  /* Espaços (base 4 px quando a raiz tem 16 px) */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
+
+  /* Formas: cada nível tem seu raio */
+  --r-control: 14px;      /* campos */
+  --r-card: 18px;         /* cartões de figura */
+  --r-panel: 22px;        /* visor e painéis */
+  --r-pill: 999px;        /* botões em cápsula */
+
+  /* Alvos de toque: 48 px (WCAG 2.5.8 pede 24; usamos o dobro) */
+  --target: 48px;
+  --pic-size: 3.1rem;
+
+  /* Áreas seguras do celular (Capacitor injeta --safe-area-inset-*) */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  --tabbar-h: 4rem;
+  --tabbar-gap: 0.6rem;   /* barra de abas flutua acima da borda */
+  --focus: 0 0 0 3px var(--surface), 0 0 0 6px var(--talk);
+  color-scheme: light;
+}
+
+:root.enlarged { --target: 72px; --pic-size: 3.8rem; }
+
+:root[data-theme="dark"] {
+  --bg: #000000;          /* fundo preto, como o modo escuro da Apple */
+  --surface: #15171E;
+  --surface-2: #252935;
+  --ink: #EEF1F7;         /* 17,2:1 sobre --bg */
+  --ink-2: #B9C2D8;       /* 9,8:1 sobre --surface */
+  --line: #2E3340;
+  --line-strong: #EEF1F7;
+  --material: rgba(21, 23, 30, 0.84);
+  --material-line: rgba(255, 255, 255, 0.12);
+  --shadow-float: 0 8px 30px rgba(0, 0, 0, 0.6);
+
+  --visor: #101B38;
+  --visor-ink: #FFFFFF;
+  --visor-ink-2: #C9D2E6;
+  --visor-line: #2B3A62;
+
+  --talk: #7FA6FF;        /* em fundo escuro, as cores viram claras */
+  --board: #3FD1B5;
+  --radar: #FF9E5E;
+
+  --social-bg: #3A1729;  --social-edge: #FF8FC0;
+  --acao-bg: #12321D;    --acao-edge: #6FDB8E;
+  --desc-bg: #13284A;    --desc-edge: #8DB8FF;
+  --coisa-bg: #3A2410;   --coisa-edge: #FFAE5C;
+  --lugar-bg: #2A1A44;   --lugar-edge: #C6A2FF;
+  --pessoa-bg: #332A00;  --pessoa-edge: #FFD84D;
+  --urgente-bg: #3D1414; --urgente-edge: #FF8A80;
+  --plain-bg: #252935;   --plain-edge: #8A94A8;
+
+  --focus: 0 0 0 3px var(--bg), 0 0 0 6px var(--signal);
+  color-scheme: dark;
+}
+
+/* Alto contraste (perfil baixa visão ou opção em Ajustes): sem translucidez, contornos fortes */
+:root.contrast {
+  --ink-2: var(--ink);
+  --line: var(--ink);
+  --material: var(--bg);
+  --material-line: var(--ink);
+}
+:root.contrast:not([data-theme="dark"]) { --bg: #FFFFFF; --surface-2: #E4E7EE; --ink: #000000; }
+:root.contrast[data-theme="dark"] { --surface: #000000; --ink: #FFFFFF; }
+@media (prefers-contrast: more) {
+  :root { --ink-2: var(--ink); --material: var(--bg); --material-line: var(--ink); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --material: var(--bg); }
+}

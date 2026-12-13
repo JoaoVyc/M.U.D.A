@@ -1,0 +1,125 @@
+/* MUDA Hub · página de apresentação (pitch).
+   Usa os mesmos tokens do app. A abertura é o "visor" escuro do app em
+   tamanho de tela inteira, com o próprio app funcionando dentro do celular. */
+
+body.pitch { background: var(--surface); }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--s5); }
+
+.pitch-top {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: var(--s4);
+  padding: var(--s2) var(--s5);
+  background: var(--visor); color: var(--visor-ink);
+}
+.pitch-top .brand small { color: var(--visor-ink-2); }
+.pitch-top nav { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-left: auto; }
+.pitch-top nav a { color: var(--visor-ink-2); text-decoration: none; font-weight: 700; padding: var(--s2) 0; }
+.pitch-top nav a:hover { color: var(--visor-ink); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 56rem) { .pitch-top nav { display: none; } }
+
+/* ---------- Abertura ---------- */
+.hero-band { background: var(--visor); color: var(--visor-ink); padding: var(--s6) 0 var(--s7); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: var(--s7); align-items: center; }
+@media (max-width: 56rem) { .hero { grid-template-columns: 1fr; gap: var(--s6); } }
+.hero h1 {
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800;
+  max-width: 14ch;
+}
+.hero .lead { margin-top: var(--s4); color: var(--visor-ink-2); font-size: var(--t-lg); max-width: 36rem; }
+
+.scenes { display: grid; gap: var(--s2); margin-top: var(--s5); max-width: 36rem; }
+.scene {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: start;
+  width: 100%; padding: var(--s3); border: 0; border-radius: var(--r-panel);
+  background: var(--visor-line); color: var(--visor-ink); text-align: left;
+  transition: background-color 0.15s ease;
+}
+.scene:hover { background: #33467A; }
+.scene .letter {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--r-control);
+  background: var(--signal); color: var(--on-signal); font-weight: 800; font-size: var(--t-lg);
+}
+.scene b { display: block; font-size: var(--t-md); }
+.scene span span { color: var(--visor-ink-2); font-size: var(--t-sm); }
+.hero-links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+.hero-links .key { background: var(--visor-line); color: var(--visor-ink); }
+.hero-links .key--signal { background: var(--signal); color: var(--on-signal); }
+
+.phone {
+  width: min(100%, 23rem); aspect-ratio: 390 / 800; margin: 0 auto;
+  padding: 10px; border-radius: 42px; background: #000;
+  box-shadow: 0 0 0 2px var(--visor-line);
+}
+.phone iframe { width: 100%; height: 100%; border: 0; border-radius: 32px; background: var(--bg); }
+.phone-caption { margin-top: var(--s3); text-align: center; color: var(--visor-ink-2); font-size: var(--t-sm); }
+.kbd {
+  display: inline-block; min-width: 1.6em; padding: 0 0.35em; border-radius: 5px;
+  background: var(--visor-line); color: var(--visor-ink); font-weight: 800; text-align: center;
+}
+
+/* ---------- Faixas de conteúdo ---------- */
+.band { padding: var(--s7) 0; }
+.band--alt { background: var(--bg); }
+.band h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -0.025em; max-width: 24ch; }
+.band .lead { margin-top: var(--s3); font-size: var(--t-lg); color: var(--ink-2); max-width: 44rem; }
+
+/* Números do problema: número grande, texto curto, fonte embaixo */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s5); margin-top: var(--s6); }
+.fact { border-top: 4px solid var(--ink); padding-top: var(--s3); }
+.fact strong { display: block; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.03em; }
+.fact p { margin-top: var(--s2); }
+.fact cite { display: block; margin-top: var(--s2); font-style: normal; font-size: var(--t-sm); color: var(--ink-2); }
+.fact--estimate { border-top-style: dashed; }
+
+/* Matriz do comparativo */
+.matrix-scroll { margin-top: var(--s5); overflow-x: auto; border-radius: var(--r-panel); background: var(--surface); }
+.matrix { width: 100%; min-width: 46rem; border-collapse: collapse; font-size: var(--t-sm); }
+.matrix th, .matrix td { padding: var(--s2) var(--s3); text-align: center; border-bottom: 1px solid var(--line); }
+.matrix thead th { font-size: var(--t-xs); color: var(--ink-2); font-weight: 700; vertical-align: bottom; }
+.matrix tbody th { text-align: left; font-weight: 800; white-space: nowrap; }
+.matrix tbody th span { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--t-xs); }
+.matrix .yes { font-weight: 800; }
+.matrix .yes::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.35em; border-radius: 50%; background: var(--board); }
+.matrix .no { color: var(--ink-2); }
+.matrix .part { color: var(--ink-2); font-style: italic; }
+.matrix tr.ours { background: var(--visor); color: var(--visor-ink); }
+.matrix tr.ours th span, .matrix tr.ours .part { color: var(--visor-ink-2); }
+.matrix tr.ours .yes::before { background: var(--signal); }
+
+/* Linha do tempo (é uma sequência de verdade) */
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--s4); margin-top: var(--s6); counter-reset: step; }
+.timeline li { position: relative; padding-top: var(--s4); border-top: 4px solid var(--line); }
+.timeline li.now { border-top-color: var(--signal); }
+.timeline time { font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); }
+.timeline h3 { font-size: var(--t-lg); margin-top: var(--s1); }
+.timeline p { margin-top: var(--s1); color: var(--ink-2); }
+
+/* Ferramentas */
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s5); margin-top: var(--s6); }
+.module h3 { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-lg); }
+.module h3 .icon { color: var(--accent); width: 1.6em; height: 1.6em; }
+.module p { margin-top: var(--s2); color: var(--ink-2); }
+.module ul { margin-top: var(--s2); padding-left: 1.1em; }
+.module li + li { margin-top: var(--s1); }
+
+/* Prancha de exemplo na seção de solução */
+.mini-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); max-width: 30rem; margin-top: var(--s5); }
+.mini-board .pic { min-height: 6.5rem; }
+.mini-board + .legend { margin-top: var(--s3); }
+
+/* O que já é real / o que falta */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--s6); margin-top: var(--s5); }
+.ledger h3 { font-size: var(--t-lg); padding-bottom: var(--s2); border-bottom: 4px solid var(--board); }
+.ledger .missing h3 { border-bottom-color: var(--sos); }
+.ledger ul { list-style: none; margin-top: var(--s3); }
+.ledger li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+
+.faq { margin-top: var(--s5); max-width: 48rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding: var(--s3) 0; font-weight: 800; font-size: var(--t-lg); cursor: pointer; }
+.faq details p { padding-bottom: var(--s4); color: var(--ink-2); }
+
+.team { margin-top: var(--s3); font-weight: 700; }
+.sources { margin-top: var(--s4); padding-left: 1.4em; columns: 2 22rem; column-gap: var(--s6); font-size: var(--t-sm); }
+.sources li { break-inside: avoid; margin-bottom: var(--s2); }
+.pitch-foot { margin-top: var(--s4); color: var(--ink-2); font-size: var(--t-sm); }

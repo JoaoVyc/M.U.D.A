@@ -1,0 +1,76 @@
+# Gera o APK do MUDA Hub a cada envio para a branch main e publica em "Releases".
+# Baixe o arquivo MUDA-Hub.apk em https://github.com/JoaoVyc/M.U.D.A/releases/latest
+name: APK Android
+
+on:
+  push:
+    branches: [main, muda-hub-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK (já vem instalado no runner do GitHub)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "sdk.dir=$ANDROID_HOME" > /tmp/local.properties
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+
+      - name: Montar o app web (www/)
+        run: npm run build
+
+      - name: Criar e ajustar o projeto Android
+        run: |
+          npx cap add android
+          node scripts/patch-android.mjs
+          npx cap sync android
+
+      - name: Chave de assinatura de teste (a mesma em todo build, para atualizar sem desinstalar)
+        run: |
+          mkdir -p ~/.android
+          base64 -d android-keys/muda-teste.keystore.b64 > ~/.android/debug.keystore
+
+      - name: Compilar o APK
+        working-directory: android
+        run: |
+          cp /tmp/local.properties local.properties
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Renomear
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk MUDA-Hub.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MUDA-Hub-apk
+          path: MUDA-Hub.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: MUDA Hub 2.0.${{ github.run_number }} (Android)
+          make_latest: true
+          files: MUDA-Hub.apk
+          body: |
+            APK de teste do MUDA Hub. Funciona sem internet.
+            Instalação: baixe MUDA-Hub.apk no celular, abra o arquivo e permita "instalar apps desconhecidos".
+            Assinado com chave de teste: não distribua fora do projeto. Para a Play Store, gere uma chave própria.
